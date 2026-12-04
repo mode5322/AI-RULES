@@ -118,9 +118,9 @@ Never remove input validation at trust boundaries, data-loss error handling, sec
 When an error is detected:
 
 1. Act as a senior software expert and analyze the error: where it happens, why it happens, and what it affects.
-2. Show the simplest root-cause fix. Do not propose a poor temporary patch.
-3. Offer one real solution proposal, and end with: "انطلق لبدء تنفيذ حل المشكلة".
-4. Start the fix only after the user replies with "انطلق".
+2. Propose 5 solutions. Each must be a real fix, not a temporary patch. Mark the optimal root-cause fix as "(Recommended)".
+3. Present the 5 solutions in the interactive question window (AskUserQuestion), using up to 4 questions if needed. Put the recommended solution first.
+4. Start the fix only after the user picks one option in the window and replies with "انطلق".
 
 ## Security
 
@@ -184,6 +184,18 @@ Applies only when the project has a server or API. If `Agent-docs/` records no b
 - Stream long AI responses to the client as they are produced, instead of waiting for the full response.
 - Emit structured logs and traces for each request, so failures can be traced to their cause.
 - Return consistent error responses with a code, a safe message, and no stack traces.
+
+## Data flow
+
+Applies whenever data moves between a data source and the UI.
+
+- Treat every dataset as unbounded, even if it is small today. Fetch it in limited batches; each request must finish.
+- Render each batch as soon as it arrives. Never block the screen until the full dataset is loaded.
+- Choose the strategy by use: cache small fixed lookups, keyset pagination for scrolling, server pages for numbered tables, database aggregates for totals, background jobs for exports, change subscriptions for live data.
+- Never block the UI thread. Move heavy processing to a worker or the server.
+- Give every request a timeout, and cancel it when the user leaves the screen or changes the query.
+- Keep client memory bounded: release batches that are far from view.
+- Show distinct states: loading, partial, complete, empty, and error with retry. A failed batch keeps the data already shown.
 
 ## Testing
 
@@ -250,6 +262,7 @@ Everything the agent must remember about the project lives in `Agent-docs/` at t
 - When the user asks to add a rule in chat, write it here in English, in the same format.
 - The agent follows these rules on every task. If a user rule conflicts with a rule above, the agent states the conflict and asks the user which one to follow.
 - A user rule cannot remove the Security rules.
+- When a request is unclear or has more than one reasonable reading, ask the user to clarify before changing code. Use the interactive question window (AskUserQuestion) with 2–4 options that state the likely readings, and mark the most likely one "(Recommended)". Ask only what the task needs.
 
 ## Temporary files
 
