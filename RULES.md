@@ -80,6 +80,7 @@ Before designing or building a new project, collect these three facts, one quest
 - Use one accent color for the whole interface, unless the user gives a palette. Use neutral colors for everything else.
 - Use the user's colors, fonts, and icon set when they provide them. Otherwise choose one consistent set and reuse it.
 - Keep spacing, radius, and font sizes consistent across screens.
+- Do not give notices, alerts, banners, or cards a tinted background (a faint color wash with a matching colored border). Keep the surface and border neutral, and show status with an icon or text instead.
 
 ### UI performance
 
