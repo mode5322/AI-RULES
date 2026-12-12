@@ -141,8 +141,8 @@ On request only, report without changing code:
 When an error is detected:
 
 1. Act as a senior software expert and analyze the error: where it happens, why it happens, and what it affects.
-2. Propose 5 solutions. Each must be a real fix, not a temporary patch. Mark the optimal root-cause fix as "(Recommended)".
-3. Present the 5 solutions in the interactive question window (AskUserQuestion), using up to 4 questions if needed. Put the recommended solution first.
+2. Propose 4 solutions. Each must be a real fix, not a temporary patch. Mark the optimal root-cause fix as "(Recommended)".
+3. Present the 4 solutions as the 4 options of one question in the interactive question window (AskUserQuestion). Put the recommended solution first.
 4. Start the fix only after the user picks one option in the window and replies with "انطلق".
 
 ## Security
