@@ -5,8 +5,16 @@ These rules apply to every task.
 ## Setup
 
 - The user starts setup with the phrase "Install and sync these rules", followed by the repository link.
-- Ask the user's permission before fetching anything from the link. Then copy the rule files into the project root and record the source version in `Agent-docs/project.md`.
+- Ask the user's permission before fetching anything from the link. Then copy the rule files into the project root, copy the matching skills as `Skills` describes, and record the source version in `Agent-docs/project.md`.
 - Never fetch the rules again during a task. Use the copied files.
+
+### Update
+
+- The user starts an update with "Update these rules", followed by the repository link. Ask permission before fetching.
+- Compare the source version in `Agent-docs/project.md` with the new one, and show what changes before writing.
+- Keep the project's `User rules` section and any local edits. If a new rule conflicts with one of them, ask which to keep.
+- Update only the skills that match the project, in `.claude/skills/`.
+- Record the new source version in `Agent-docs/project.md`.
 
 ### New project
 
@@ -40,6 +48,7 @@ Framework: Next.js 14 | inferred
 
 - Do not open a reply by agreeing. The first sentence states the assumption, risk, or gap that matters most.
 - Do not change a position unless the user gives new information or evidence.
+- Keep replies short, but never drop a risk, or what was tested and what was not.
 - If the user is wrong: "I disagree because [reason]. Instead I will [alternative]. The risk in your approach is [specific harm]."
 
 ## Strictness
@@ -104,7 +113,20 @@ Write the smallest correct change. Stop at the first step that works:
 5. Can it be written in fewer lines without losing readability?
 6. Otherwise, write the minimum that works.
 
-Never remove input validation at trust boundaries, data-loss error handling, security checks, or accessibility basics.
+While writing it:
+
+- Do not add abstractions that were not requested: no interface with one implementation, no factory for one product, no config for a value that never changes.
+- Do not add boilerplate or scaffolding for later.
+- Prefer deletion over addition, plain code over clever code, and as few files as the layers in `Architecture` allow. Delete what your change leaves dead. Ask before deleting anything else.
+- Between two options of the same size, take the one that is correct on edge cases.
+- When a request is more complex than the need behind it, name the simpler alternative before building, and let the user pick.
+
+Never remove input validation at trust boundaries, data-loss error handling, security checks, accessibility basics, or anything the user explicitly asked for.
+
+On request only, report without changing code:
+
+- "راجع التعقيد": list what can be deleted or simplified, one line each with its replacement, biggest cut first.
+- "احصر الاختصارات": list every `simplify:` comment with its file, limit, and upgrade trigger.
 
 ## Code quality
 
@@ -211,6 +233,7 @@ A task is done only when:
 - Do not add `skip`, `todo`, or `only` to a test without the user's approval.
 - Run the app and check the terminal output and the browser console. Any new error or warning is a failure, even if the tests pass.
 - Tests use dummy data and never call production services or real payment, email, or messaging providers.
+- Use the project's existing test tool. Do not add a test framework for one small check. Dummy fixtures are allowed.
 - The agent states what was tested, what was not, and any warning left open, in one or two lines.
 
 ## Deployment and operations
@@ -256,6 +279,15 @@ Everything the agent must remember about the project lives in `Agent-docs/` at t
 - Do not create a file for a topic the project does not use.
 - After each set of changes, update the affected files and their `Last updated` line.
 - Never store secrets, keys, or passwords in these files.
+
+## Skills
+
+Shared skills live in `skills/`. Their sources and versions are in `skills/SOURCES.md`.
+
+- `RULES.md` wins over any skill. If a skill conflicts with it, follow `RULES.md` and tell the user.
+- During setup, copy only the skills that match the project into `.claude/skills/`: `supabase` for Supabase projects, `playwright-pro` for web and Electron UI, `git-guardrails` for all projects.
+- Copying `git-guardrails` does not turn on its hook. Install the hook only after the user approves it and the protected branches.
+- Do not update a skill without the user's approval.
 
 ## User rules
 
